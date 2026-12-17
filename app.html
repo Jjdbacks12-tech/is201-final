@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUMMITDLE | Mountain Word Game</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    header {
+      width: 100%;
+      background: #1e293b;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+    }
+    header a {
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 3px;
+    }
+    .stats {
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+    .hint-bar {
+      margin: 14px 0 8px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    button.action-btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button.action-btn:hover { background: #475569; }
+    #message {
+      min-height: 24px;
+      font-weight: 600;
+      color: #facc15;
+      margin-bottom: 10px;
+    }
+    #board {
+      display: grid;
+      grid-template-rows: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .tile {
+      width: 56px;
+      height: 56px;
+      border: 2px solid #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+      text-transform: uppercase;
+      border-radius: 6px;
+      transition: transform 0.2s, background-color 0.25s, border-color 0.25s;
+    }
+    .tile.correct { background: #16a34a; border-color: #16a34a; }
+    .tile.present { background: #ca8a04; border-color: #ca8a04; }
+    .tile.absent  { background: #334155; border-color: #334155; }
+    #keyboard {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+      max-width: 500px;
+      padding: 0 8px 24px;
+    }
+    .kb-row {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+    }
+    .key {
+      background: #475569;
+      color: #f8fafc;
+      border: none;
+      border-radius: 5px;
+      padding: 13px 10px;
+      min-width: 34px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .key.wide { padding: 13px 14px; }
+    .key.correct { background: #16a34a; }
+    .key.present { background: #ca8a04; }
+    .key.absent  { background: #1e293b; color: #94a3b8; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="scratch.html">← Back to Scratch</a>
+    <h1>SUMMITDLE</h1>
+    <div class="stats">Streak: <span id="streak">0</span></div>
+  </header>
+
+  <div class="hint-bar">
+    <button class="action-btn" id="hintBtn">Show Hint</button>
+    <button class="action-btn" id="newGameBtn">New Word</button>
+  </div>
+
+  <div id="message">Guess the 5-letter mountain or trail word!</div>
+  <div id="board"></div>
+  <div id="keyboard"></div>
+
+  <script>
+    const WORDS = [
+      { word: "TRAIL", hint: "A marked path through the woods or mountains" },
+      { word: "RIDGE", hint: "A long narrow hilltop or mountain crest" },
+      { word: "CLIFF", hint: "A steep rock face" },
+      { word: "CREST", hint: "The very top of a mountain or wave" },
+      { word: "SLOPE", hint: "Rising or falling ground on a peak" },
+      { word: "STONE", hint: "A small piece of rock" },
+      { word: "CABIN", hint: "A small wooden shelter in the mountains" },
+      { word: "PINES", hint: "Evergreen trees common at high elevation" },
+      { word: "MAPLE", hint: "A tree known for bright autumn leaves" },
+      { word: "BOOTS", hint: "Sturdy footwear for hiking" }
+    ];
+
+    const KB_ROWS = [
+      ["Q","W","E","R","T","Y","U","I","O","P"],
+      ["A","S","D","F","G","H","J","K","L"],
+      ["ENTER","Z","X","C","V","B","N","M","DEL"]
+    ];
+
+    let targetObj = {};
+    let currentRow = 0;
+    let currentCol = 0;
+    let grid = [];
+    let gameOver = false;
+    let streak = 0;
+
+    const boardEl = document.getElementById("board");
+    const kbEl = document.getElementById("keyboard");
+    const msgEl = document.getElementById("message");
+    const streakEl = document.getElementById("streak");
+
+    function initGame() {
+      targetObj = WORDS[Math.floor(Math.random() * WORDS.length)];
+      currentRow = 0;
+      currentCol = 0;
+      gameOver = false;
+      grid = Array.from({ length: 6 }, () => Array(5).fill(""));
+      msgEl.textContent = "Guess the 5-letter mountain or trail word!";
+      renderBoard();
+      renderKeyboard();
+    }
+
+    function renderBoard() {
+      boardEl.innerHTML = "";
+      for (let r = 0; r < 6; r++) {
+        const rowDiv = document.createElement("div");
+        rowDiv.className = "row";
+        for (let c = 0; c < 5; c++) {
+          const tile = document.createElement("div");
+          tile.className = "tile";
+          tile.id = `tile-${r}-${c}`;
+          tile.textContent = grid[r][c];
+          rowDiv.appendChild(tile);
+        }
+        boardEl.appendChild(rowDiv);
+      }
+    }
+
+    function renderKeyboard() {
+      kbEl.innerHTML = "";
+      KB_ROWS.forEach(row => {
+        const rowDiv = document.createElement("div");
+        rowDiv.className = "kb-row";
+        row.forEach(key => {
+          const btn = document.createElement("button");
+          btn.className = "key" + (key.length > 1 ? " wide" : "");
+          btn.textContent = key;
+          btn.id = `key-${key}`;
+          btn.addEventListener("click", () => handleKey(key));
+          rowDiv.appendChild(btn);
+        });
+        kbEl.appendChild(rowDiv);
+      });
+    }
+
+    function handleKey(key) {
+      if (gameOver) return;
+      if (key === "DEL" || key === "BACKSPACE") {
+        if (currentCol > 0) {
+          currentCol--;
+          grid[currentRow][currentCol] = "";
+          document.getElementById(`tile-${currentRow}-${currentCol}`).textContent = "";
+        }
+      } else if (key === "ENTER") {
+        submitGuess();
+      } else if (/^[A-Z]$/.test(key) && currentCol < 5) {
+        grid[currentRow][currentCol] = key;
+        document.getElementById(`tile-${currentRow}-${currentCol}`).textContent = key;
+        currentCol++;
+      }
+    }
+
+    function submitGuess() {
+      if (currentCol < 5) {
+        msgEl.textContent = "Need 5 letters!";
+        return;
+      }
+      const guess = grid[currentRow].join("");
+      const target = targetObj.word;
+      const result = Array(5).fill("absent");
+      const targetCounts = {};
+
+      for (const ch of target) targetCounts[ch] = (targetCounts[ch] || 0) + 1;
+
+      for (let i = 0; i < 5; i++) {
+        if (guess[i] === target[i]) {
+          result[i] = "correct";
+          targetCounts[guess[i]]--;
+        }
+      }
+      for (let i = 0; i < 5; i++) {
+        if (result[i] === "absent" && targetCounts[guess[i]] > 0) {
+          result[i] = "present";
+          targetCounts[guess[i]]--;
+        }
+      }
+
+      for (let i = 0; i < 5; i++) {
+        const tile = document.getElementById(`tile-${currentRow}-${i}`);
+        tile.classList.add(result[i]);
+        const keyBtn = document.getElementById(`key-${guess[i]}`);
+        if (keyBtn) {
+          if (result[i] === "correct") {
+            keyBtn.className = "key correct";
+          } else if (result[i] === "present" && !keyBtn.classList.contains("correct")) {
+            keyBtn.className = "key present";
+          } else if (!keyBtn.classList.contains("correct") && !keyBtn.classList.contains("present")) {
+            keyBtn.className = "key absent";
+          }
+        }
+      }
+
+      if (guess === target) {
+        streak++;
+        streakEl.textContent = streak;
+        msgEl.textContent = `Summit reached! The word was ${target}.`;
+        gameOver = true;
+      } else if (currentRow === 5) {
+        streak = 0;
+        streakEl.textContent = streak;
+        msgEl.textContent = `Out of tries! The word was ${target}.`;
+        gameOver = true;
+      } else {
+        currentRow++;
+        currentCol = 0;
+        msgEl.textContent = "Keep climbing!";
+      }
+    }
+
+    document.addEventListener("keydown", e => handleKey(e.key.toUpperCase()));
+    document.getElementById("hintBtn").addEventListener("click", () => {
+      msgEl.textContent = `Hint: ${targetObj.hint}`;
+    });
+    document.getElementById("newGameBtn").addEventListener("click", initGame);
+
+    initGame();
+  </script>
+</body>
+</html>

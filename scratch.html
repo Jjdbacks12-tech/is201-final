@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trail Running &amp; Mountain Life | From Scratch</title>
+  <link rel="stylesheet" href="css/scratch.css" />
+</head>
+<body id="top">
+
+  <!-- Navigation Div -->
+  <div class="top-nav">
+    <a href="index.html">← Professional Portfolio &amp; Résumé</a>
+    <a href="app.html">Play SUMMITDLE (Web App)</a>
+    <a href="#tableau-section">Jump to Interactive Data</a>
+  </div>
+
+  <!-- Hero Div -->
+  <div class="hero-banner">
+    <h1>Trail Running &amp; The Wasatch Mountains</h1>
+    <p>A from-scratch page exploring alpine trails, training gear, and outdoor data.</p>
+  </div>
+
+  <!-- Main Content Div -->
+  <div class="content-wrapper">
+
+    <!-- Section 1: Nested Lists -->
+    <div class="section-box">
+      <h2>Essential Trail Running Checklist</h2>
+      <p>Getting ready for a big mountain loop comes down to three core phases:</p>
+      <ol>
+        <li><strong>Pre-Run Preparation</strong>
+          <ul>
+            <li>Check weather radar and afternoon thunderstorm forecasts</li>
+            <li>Download offline trail maps before leaving cell service</li>
+            <li>Tell a friend your route and expected return time</li>
+          </ul>
+        </li>
+        <li><strong>Gear &amp; Hydration</strong>
+          <ul>
+            <li>Trail shoes with aggressive lugs for loose gravel</li>
+            <li>Hydration vest carrying at least 1.5 liters of water</li>
+            <li>Electrolyte packets and energy chews</li>
+          </ul>
+        </li>
+        <li><strong>Post-Run Recovery</strong>
+          <ul>
+            <li>Stretch calves, quads, and hip flexors for 10 minutes</li>
+            <li>Rehydrate and refuel with protein and carbs</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <!-- Section 2: Image -->
+    <div class="section-box">
+      <h2>Favorite Alpine Views</h2>
+      <p>Nothing beats catching sunrise along a ridgeline above the valley.</p>
+      <img
+        class="feature-image"
+        src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80"
+        alt="Rugged mountain peaks illuminated by golden sunlight"
+      />
+    </div>
+
+    <!-- Section 3: Embedded YouTube Video -->
+    <div class="section-box">
+      <h2>Trail Running Motivation</h2>
+      <p>Here is a look at what makes alpine trail running such a unique challenge:</p>
+      <div class="video-container">
+        <iframe
+          src="https://www.youtube.com/embed/aqz-KE-bpKQ"
+          title="Outdoor Adventure Video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+
+    <!-- Section 4: On-Page Anchor + Interactive Tableau Graph -->
+    <div class="section-box" id="tableau-section">
+      <h2>Interactive Outdoor Data (Tableau Public)</h2>
+      <p>Explore this live, interactive Tableau Public visualization directly below:</p>
+      <div class="tableau-box">
+        <div class="tableauPlaceholder" id="viz1700000000000" style="position: relative">
+          <noscript>
+            <a href="#">
+              <img
+                alt="US National Parks"
+                src="https://public.tableau.com/static/images/US/USNationalParkVisits/Overview/1_rss.png"
+                style="border: none"
+              />
+            </a>
+          </noscript>
+          <object class="tableauViz" style="display: none;">
+            <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F" />
+            <param name="embed_code_version" value="3" />
+            <param name="site_root" value="" />
+            <param name="name" value="RegionalSampleWorkbook/Storms" />
+            <param name="tabs" value="no" />
+            <param name="toolbar" value="yes" />
+            <param name="animate_transition" value="yes" />
+            <param name="display_static_image" value="yes" />
+            <param name="display_spinner" value="yes" />
+            <param name="display_overlay" value="yes" />
+            <param name="display_count" value="yes" />
+            <param name="language" value="en-US" />
+          </object>
+        </div>
+        <script type="text/javascript">
+          var divElement = document.getElementById('viz1700000000000');
+          var vizElement = divElement.getElementsByTagName('object')[0];
+          vizElement.style.width = '100%';
+          vizElement.style.height = '580px';
+          var scriptElement = document.createElement('script');
+          scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+          vizElement.parentNode.insertBefore(scriptElement, vizElement);
+        </script>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer Div -->
+  <div class="page-footer">
+    <p>
+      <a href="#top">Back to Top</a> &bull;
+      <a href="index.html">Professional Site</a> &bull;
+      <a href="app.html">SUMMITDLE Web App</a>
+    </p>
+  </div>
+
+</body>
+</html>
